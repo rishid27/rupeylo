@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* small global tweaks */
+body { @apply bg-gray-50 text-gray-800; }
+a { @apply underline-offset-2; }
+:root {
+  --heading-font: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --body-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+body {
+  font-family: var(--body-font);
+}
+
+/* headings */
+h1, h2, h3, .h1-giant {
+  font-family: var(--heading-font);
+}
+
+.h1-giant {
+  font-size: clamp(2.8rem, 6.6vw, 6rem); /* tweak min/viewport/max values */
+  line-height: 0.98;                       /* tighten or loosen */
+  letter-spacing: -0.01em;
+}
+/* index.css - add near the bottom */
+.tab-triangle {
+  position: relative;
+}
+
+.tab-triangle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -14px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e53935; /* match active color (rupeylo if red) */
+}
+
+/* custom deeper shadow like the reference */
+.shadow-strong {
+  box-shadow: 0 30px 60px rgba(10,10,10,0.08);
+}
